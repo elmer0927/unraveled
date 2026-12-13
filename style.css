@@ -125,37 +125,49 @@ nav a:hover {
   margin-bottom: 5px;
 }
 
-/* The row of four photos */
-.photos {
-  display: flex;                 /* side by side */
-  justify-content: center;
-  align-items: flex-start;       /* photos line up at the top */
-  gap: 30px;                     /* space between photos */
-  max-width: 1700px;
+/* The collage box. It keeps the same 16:9 shape as the original picture,
+   and each photo is placed inside it with percentages measured from the
+   original collage, so the desktop looks exactly like the template. */
+.collage {
+  position: relative;            /* the photos are positioned inside this box */
+  aspect-ratio: 16 / 9;          /* same shape as the original picture */
+  width: calc(72vh * 16 / 9);    /* as wide as a 72%-of-screen-high 16:9 box... */
+  max-width: 100%;               /* ...but never wider than the page */
   margin: 0 auto;                /* centred */
 }
 
 /* One photo + its caption */
 .photo {
-  width: 23%;                    /* four photos fit in one row */
-}
-
-/* Like the drawing: the 2nd and 4th photo sit a little lower */
-.photo:nth-child(even) {
-  margin-top: 60px;
+  position: absolute;            /* placed at an exact spot inside .collage */
 }
 
 .photo img {
   width: 100%;
-  max-height: 58vh;              /* never taller than 58% of the screen, so the
-                                    title, photos and goals all fit on one screen */
-  object-fit: cover;             /* if it has to shrink, crop instead of squash */
 }
 
+/* Where each photo sits (left, top, width as % of the collage box) */
+.photo.one   { left: 1.7%;  top: 7.3%;  width: 23.7%; }
+.photo.two   { left: 26.2%; top: 29.6%; width: 24.5%; }
+.photo.three { left: 51.1%; top: 3.6%;  width: 23.7%; }
+.photo.four  { left: 76.0%; top: 29.6%; width: 23.7%; }
+
+/* The goal text: written just under the photo... */
 .photo p {
+  position: absolute;
+  top: 100%;                     /* starts right at the bottom edge of the photo */
+  left: 0;
+  width: 100%;
+  margin: 8px 0 0 0;
   font-family: 'Caveat', cursive;
   font-size: 30px;
-  margin: 10px 0 0 0;
+  text-align: center;
+}
+
+/* ...except for the lower photos (2 and 4), where it is written above */
+.photo.low p {
+  top: auto;
+  bottom: 100%;                  /* ends right at the top edge of the photo */
+  margin: 0 0 8px 0;
 }
 
 
@@ -218,15 +230,9 @@ footer {
   #mission h2 { font-size: 52px; }
   #mission p { font-size: 18px; }
 
-  /* Goals: photos go two per row instead of four, and nothing is staggered */
-  .photos { flex-wrap: wrap; gap: 20px; }
-  .photo { width: 45%; }
-  .photo:nth-child(even) { margin-top: 0; }
-  .photo img { max-height: none; }
-  .photo p { font-size: 24px; }
-}
-
-/* Very small phones: one photo per row */
-@media (max-width: 420px) {
-  .photo { width: 80%; }
+  /* Goals: forget the collage positions, just stack the photos.
+     ("#goals .photo" is written that way so it beats the ".photo.one" rules above.) */
+  .collage { aspect-ratio: auto; width: auto; }
+  #goals .photo { position: static; width: 80%; margin: 0 auto 25px auto; }
+  #goals .photo p { position: static; margin: 5px 0 0 0; font-size: 24px; }
 }
