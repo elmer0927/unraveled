@@ -14,11 +14,12 @@
 
 
 /* ---------- 1. Colours used on the site ---------- */
-/* These are the colours taken from the template drawing. */
+/* These are the exact colours sampled from the template pictures,
+   so the page background and the pictures blend together. */
 :root {
-  --red: #a53f36;        /* photo collage background */
-  --dark-red: #7a2b24;   /* mission / vision background */
-  --beige: #d9c7ae;      /* footer strip */
+  --red: #95372d;        /* red behind the goal photos (from 2.jpg) */
+  --dark-red: #702d27;   /* mission / vision background (from 3.jpg) */
+  --beige: #d0b69d;      /* footer strip (from the bottom of 3.jpg) */
   --white: #ffffff;
   --black: #222222;
 }
@@ -124,30 +125,37 @@ nav a:hover {
   margin-bottom: 5px;
 }
 
-#goals img {
-  margin: 0 auto;                /* centre the collage */
-  max-height: 64vh;              /* never taller than 64% of the screen, so the
-                                    title, photos and goals all fit on one screen */
-  width: auto;                   /* keep the photo's proportions */
-}
-
-/* The list of four goals, shown in a row under the four photos */
-#goals ul {
-  list-style: none;              /* no bullet points */
-  padding: 0;
-  margin: 5px auto 0 auto;       /* centred, like the collage */
-  max-width: 1350px;             /* about as wide as the collage on a 1080p screen */
+/* The row of four photos */
+.photos {
   display: flex;                 /* side by side */
-  justify-content: space-around;
-  flex-wrap: wrap;               /* go to a new line on small screens */
+  justify-content: center;
+  align-items: flex-start;       /* photos line up at the top */
+  gap: 30px;                     /* space between photos */
+  max-width: 1700px;
+  margin: 0 auto;                /* centred */
 }
 
-#goals li {
+/* One photo + its caption */
+.photo {
+  width: 23%;                    /* four photos fit in one row */
+}
+
+/* Like the drawing: the 2nd and 4th photo sit a little lower */
+.photo:nth-child(even) {
+  margin-top: 60px;
+}
+
+.photo img {
+  width: 100%;
+  max-height: 58vh;              /* never taller than 58% of the screen, so the
+                                    title, photos and goals all fit on one screen */
+  object-fit: cover;             /* if it has to shrink, crop instead of squash */
+}
+
+.photo p {
   font-family: 'Caveat', cursive;
   font-size: 30px;
-  width: 24%;
-  min-width: 180px;
-  margin: 5px 0;
+  margin: 10px 0 0 0;
 }
 
 
@@ -196,6 +204,29 @@ footer {
   #home h1 { font-size: 72px; }
   #home .tagline { font-size: 40px; margin-left: 10px; }
   #home .subtitle { font-size: 28px; margin-left: 20px; }
-  #mission .text-box { max-width: 100%; }
   nav a { font-size: 22px; }
+
+  /* Mission: on a phone the flowers sit behind the text, so give the text
+     a see-through dark panel to keep it readable */
+  #mission { padding: 30px 20px; }
+  #mission .text-box {
+    max-width: 100%;
+    background-color: rgba(112, 45, 39, 0.85);   /* dark red, 85% solid */
+    padding: 10px 20px 20px 20px;
+    border-radius: 10px;
+  }
+  #mission h2 { font-size: 52px; }
+  #mission p { font-size: 18px; }
+
+  /* Goals: photos go two per row instead of four, and nothing is staggered */
+  .photos { flex-wrap: wrap; gap: 20px; }
+  .photo { width: 45%; }
+  .photo:nth-child(even) { margin-top: 0; }
+  .photo img { max-height: none; }
+  .photo p { font-size: 24px; }
+}
+
+/* Very small phones: one photo per row */
+@media (max-width: 420px) {
+  .photo { width: 80%; }
 }
