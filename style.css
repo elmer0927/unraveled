@@ -1,0 +1,201 @@
+/* ==========================================================
+   style.css - all the formatting for the Unraveled website
+   (shared by index.html, goals.html and mission.html)
+   ==========================================================
+
+   How CSS works (quick reminder):
+     selector { property: value; }
+   The selector says WHICH element to style (for example "h1" or "#goals"),
+   and each property: value pair says HOW to style it.
+
+   # means "the element with this id"     -> #goals   styles <section id="goals">
+   . means "the elements with this class" -> .tagline styles <p class="tagline">
+*/
+
+
+/* ---------- 1. Colours used on the site ---------- */
+/* These are the colours taken from the template drawing. */
+:root {
+  --red: #a53f36;        /* photo collage background */
+  --dark-red: #7a2b24;   /* mission / vision background */
+  --beige: #d9c7ae;      /* footer strip */
+  --white: #ffffff;
+  --black: #222222;
+}
+
+
+/* ---------- 2. Basic page settings ---------- */
+body {
+  margin: 0;                                  /* remove the browser's default gap */
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--black);
+  background-color: var(--white);
+
+  /* Stack the page as: header on top, section in the middle, footer at the bottom.
+     The section grows to fill the screen so the footer always sits at the bottom. */
+  min-height: 100vh;             /* vh = % of the screen height */
+  display: flex;
+  flex-direction: column;
+}
+
+section {
+  flex: 1;                       /* the section takes all the free space */
+}
+
+/* Handwritten font for the big titles, like in the drawing */
+h1, h2 {
+  font-family: 'Caveat', cursive;
+  margin: 0;
+}
+
+/* Images should never be wider than the box they are in */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* ---------- 3. Navigation bar ---------- */
+header {
+  background-color: var(--white);
+  border-bottom: 2px solid var(--black);
+}
+
+nav {
+  display: flex;                 /* put the links side by side */
+  justify-content: space-around; /* spread them evenly across the bar */
+  padding: 15px 20px;
+}
+
+nav a {
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  color: var(--black);
+  text-decoration: none;         /* no underline */
+}
+
+nav a:hover {
+  text-decoration: underline;    /* underline when the mouse is over it */
+}
+
+
+/* ---------- 4. PAGE 1: Home (index.html) ---------- */
+#home {
+  /* rainbow flag picture as the background */
+  background-image: url("assets/1.jpg");
+  background-size: cover;        /* make the picture fill the whole section */
+  background-position: center;
+
+  padding: 60px 40px;
+  color: var(--white);
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);  /* makes white text readable */
+}
+
+#home h1 {
+  font-size: 120px;
+  line-height: 1;
+}
+
+#home .tagline {
+  font-family: 'Caveat', cursive;
+  font-size: 60px;
+  margin: 10px 0 0 40px;
+}
+
+#home .subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 36px;
+  margin: 0 0 0 80px;
+  color: var(--black);
+  text-shadow: none;
+}
+
+
+/* ---------- 5. PAGE 2: Goals (goals.html) ---------- */
+#goals {
+  background-color: var(--red);
+  color: var(--white);
+  padding: 10px 20px;
+  text-align: center;
+}
+
+#goals h2 {
+  font-size: 48px;
+  margin-bottom: 5px;
+}
+
+#goals img {
+  margin: 0 auto;                /* centre the collage */
+  max-height: 64vh;              /* never taller than 64% of the screen, so the
+                                    title, photos and goals all fit on one screen */
+  width: auto;                   /* keep the photo's proportions */
+}
+
+/* The list of four goals, shown in a row under the four photos */
+#goals ul {
+  list-style: none;              /* no bullet points */
+  padding: 0;
+  margin: 5px auto 0 auto;       /* centred, like the collage */
+  max-width: 1350px;             /* about as wide as the collage on a 1080p screen */
+  display: flex;                 /* side by side */
+  justify-content: space-around;
+  flex-wrap: wrap;               /* go to a new line on small screens */
+}
+
+#goals li {
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  width: 24%;
+  min-width: 180px;
+  margin: 5px 0;
+}
+
+
+/* ---------- 6. PAGE 3: Mission and vision (mission.html) ---------- */
+#mission {
+  /* flowers picture as the background
+     (3-flowers.jpg is 3.jpg with the beige strip cut off, so text never lands on it) */
+  background-color: var(--dark-red);
+  background-image: url("assets/3-flowers.jpg");
+  background-size: cover;
+  background-position: right center;
+
+  padding: 60px 40px;
+  color: var(--white);
+}
+
+/* Keep the text on the left so the flowers on the right stay visible */
+#mission .text-box {
+  max-width: 50%;
+}
+
+#mission h2 {
+  font-size: 64px;
+  margin-top: 30px;
+}
+
+#mission p {
+  font-size: 20px;
+  line-height: 1.6;              /* more space between lines = easier to read */
+  font-style: italic;
+}
+
+
+/* ---------- 7. Footer ---------- */
+footer {
+  background-color: var(--beige);
+  color: var(--black);
+  text-align: center;
+  padding: 20px;
+}
+
+
+/* ---------- 8. Phones and small screens ---------- */
+/* When the screen is narrower than 700px, make the text smaller */
+@media (max-width: 700px) {
+  #home h1 { font-size: 72px; }
+  #home .tagline { font-size: 40px; margin-left: 10px; }
+  #home .subtitle { font-size: 28px; margin-left: 20px; }
+  #mission .text-box { max-width: 100%; }
+  nav a { font-size: 22px; }
+}
