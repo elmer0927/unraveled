@@ -13,6 +13,16 @@
 */
 
 
+/* ---------- 0. The handwriting font ---------- */
+/* Macs have a built-in marker-pen font called Marker Felt, which is tried
+   first. Other computers get Caveat Brush, a free look-alike (Open Font
+   Licence) saved in assets/fonts, so the site needs no internet for it. */
+@font-face {
+  font-family: 'Caveat Brush';
+  src: url("assets/fonts/CaveatBrush-Regular.ttf") format("truetype");
+}
+
+
 /* ---------- 1. Colours used on the site ---------- */
 /* These are the exact colours sampled from the template pictures,
    so the page background and the pictures blend together. */
@@ -45,7 +55,7 @@ section {
 
 /* Handwritten font for the big titles, like in the drawing */
 h1, h2 {
-  font-family: 'Marker Felt', 'Permanent Marker', cursive;
+  font-family: 'Marker Felt', 'Caveat Brush', cursive;
   margin: 0;
 }
 
@@ -69,7 +79,7 @@ nav {
 }
 
 nav a {
-  font-family: 'Marker Felt', 'Permanent Marker', cursive;
+  font-family: 'Marker Felt', 'Caveat Brush', cursive;
   font-size: 28px;
   color: var(--black);
   text-decoration: none;         /* no underline */
@@ -98,13 +108,13 @@ nav a:hover {
 }
 
 #home .tagline {
-  font-family: 'Marker Felt', 'Permanent Marker', cursive;
+  font-family: 'Marker Felt', 'Caveat Brush', cursive;
   font-size: 60px;
   margin: 10px 0 0 40px;
 }
 
 #home .subtitle {
-  font-family: 'Marker Felt', 'Permanent Marker', cursive;
+  font-family: 'Marker Felt', 'Caveat Brush', cursive;
   font-size: 36px;
   margin: 0 0 0 80px;
   color: var(--black);
@@ -159,7 +169,7 @@ nav a:hover {
 .photo p {
   margin: auto 0 0 0;            /* "auto" on top = push it down as far as possible */
   padding-top: 15px;
-  font-family: 'Marker Felt', 'Permanent Marker', cursive;
+  font-family: 'Marker Felt', 'Caveat Brush', cursive;
   font-size: 28px;
   text-align: center;
 }
