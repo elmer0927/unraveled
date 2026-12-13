@@ -45,7 +45,7 @@ section {
 
 /* Handwritten font for the big titles, like in the drawing */
 h1, h2 {
-  font-family: 'Caveat', cursive;
+  font-family: 'Marker Felt', 'Permanent Marker', cursive;
   margin: 0;
 }
 
@@ -69,7 +69,7 @@ nav {
 }
 
 nav a {
-  font-family: 'Caveat', cursive;
+  font-family: 'Marker Felt', 'Permanent Marker', cursive;
   font-size: 28px;
   color: var(--black);
   text-decoration: none;         /* no underline */
@@ -98,13 +98,13 @@ nav a:hover {
 }
 
 #home .tagline {
-  font-family: 'Caveat', cursive;
+  font-family: 'Marker Felt', 'Permanent Marker', cursive;
   font-size: 60px;
   margin: 10px 0 0 40px;
 }
 
 #home .subtitle {
-  font-family: 'Caveat', cursive;
+  font-family: 'Marker Felt', 'Permanent Marker', cursive;
   font-size: 36px;
   margin: 0 0 0 80px;
   color: var(--black);
@@ -125,49 +125,43 @@ nav a:hover {
   margin-bottom: 5px;
 }
 
-/* The collage box. It keeps the same 16:9 shape as the original picture,
-   and each photo is placed inside it with percentages measured from the
-   original collage, so the desktop looks exactly like the template. */
+/* The collage: four photos side by side, staggered like the original
+   picture (photos 2 and 4 sit lower), with the four goals in one row
+   underneath. */
 .collage {
-  position: relative;            /* the photos are positioned inside this box */
-  aspect-ratio: 16 / 9;          /* same shape as the original picture */
-  width: calc(72vh * 16 / 9);    /* as wide as a 72%-of-screen-high 16:9 box... */
-  max-width: 100%;               /* ...but never wider than the page */
-  margin: 0 auto;                /* centred */
+  display: flex;                 /* photos side by side */
+  gap: 1%;                       /* small gap between the columns */
+  width: 100%;
 }
 
-/* One photo + its caption */
+/* One column = one photo + its caption */
 .photo {
-  position: absolute;            /* placed at an exact spot inside .collage */
+  width: 24%;                    /* four columns fit in one row */
+  display: flex;
+  flex-direction: column;        /* photo on top, caption below */
+  align-items: center;           /* photo centred in its column */
 }
+
+/* Staggered tops, like the original collage: photos 2 and 4 sit lower.
+   (vh = % of the screen height, so it scales with the screen) */
+.photo.one   { margin-top: 2vh; }
+.photo.two   { margin-top: 20vh; }
+.photo.three { margin-top: 0; }
+.photo.four  { margin-top: 20vh; }
 
 .photo img {
-  width: 100%;
+  max-height: 46vh;              /* photo height: 46% of the screen, so the
+                                    whole page fits on a 1080p screen */
+  width: auto;                   /* keep the photo's proportions */
 }
 
-/* Where each photo sits (left, top, width as % of the collage box) */
-.photo.one   { left: 1.7%;  top: 7.3%;  width: 23.7%; }
-.photo.two   { left: 26.2%; top: 29.6%; width: 24.5%; }
-.photo.three { left: 51.1%; top: 3.6%;  width: 23.7%; }
-.photo.four  { left: 76.0%; top: 29.6%; width: 23.7%; }
-
-/* The goal text: written just under the photo... */
+/* The goal text: pushed to the bottom so all four line up in one row */
 .photo p {
-  position: absolute;
-  top: 100%;                     /* starts right at the bottom edge of the photo */
-  left: 0;
-  width: 100%;
-  margin: 8px 0 0 0;
-  font-family: 'Caveat', cursive;
-  font-size: 30px;
+  margin: auto 0 0 0;            /* "auto" on top = push it down as far as possible */
+  padding-top: 15px;
+  font-family: 'Marker Felt', 'Permanent Marker', cursive;
+  font-size: 28px;
   text-align: center;
-}
-
-/* ...except for the lower photos (2 and 4), where it is written above */
-.photo.low p {
-  top: auto;
-  bottom: 100%;                  /* ends right at the top edge of the photo */
-  margin: 0 0 8px 0;
 }
 
 
@@ -230,9 +224,10 @@ footer {
   #mission h2 { font-size: 52px; }
   #mission p { font-size: 18px; }
 
-  /* Goals: forget the collage positions, just stack the photos.
+  /* Goals: forget the row, just stack the photos one under the other.
      ("#goals .photo" is written that way so it beats the ".photo.one" rules above.) */
-  .collage { aspect-ratio: auto; width: auto; }
-  #goals .photo { position: static; width: 80%; margin: 0 auto 25px auto; }
-  #goals .photo p { position: static; margin: 5px 0 0 0; font-size: 24px; }
+  .collage { display: block; width: auto; }
+  #goals .photo { width: 80%; margin: 0 auto 25px auto; }
+  #goals .photo img { max-height: none; width: 100%; }
+  #goals .photo p { padding-top: 5px; font-size: 24px; }
 }
