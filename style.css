@@ -30,6 +30,8 @@
   --red: #95372d;        /* red behind the goal photos (from 2.jpg) */
   --dark-red: #702d27;   /* mission / vision background (from 3.jpg) */
   --beige: #d0b69d;      /* footer strip (from the bottom of 3.jpg) */
+  --cream: #f4ead6;      /* About the Author page (from page 7 of the PDF) */
+  --wine: #3b0e0e;       /* dark wine text on that page */
   --white: #ffffff;
   --black: #222222;
 }
@@ -287,6 +289,86 @@ nav a:hover {
 }
 
 
+/* ---------- 6c. PAGE 5: About the author (about.html) ---------- */
+#author {
+  background-color: var(--cream);
+  color: var(--wine);
+  display: flex;                 /* text on the left, photo on the right */
+  align-items: flex-start;       /* the name starts at the top... */
+  gap: 20px;
+  padding: 40px 0 0 60px;
+}
+
+.author-text {
+  width: 50%;
+  padding-bottom: 60px;
+}
+
+.author-photo {
+  width: 50%;
+  align-self: flex-end;          /* ...and the photo sits on the bottom edge, like the design */
+}
+
+.author-photo img {
+  width: 100%;
+  display: block;
+}
+
+/* The name: tall capitals on the first line, italic serif on the second */
+#author h2 {
+  margin: 0;
+  font-weight: normal;
+}
+
+.author-first {
+  display: block;
+  font-family: 'Cinzel', 'Playfair Display', serif;
+  font-size: 110px;
+  line-height: 1;
+  text-transform: uppercase;     /* KAYTLYN MAE */
+  letter-spacing: 2px;
+}
+
+.author-last {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 64px;
+  line-height: 1.1;
+}
+
+.ornament {
+  width: 70%;
+  margin: 15px 0 25px 0;
+}
+
+.author-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-variant: small-caps;      /* SMALL CAPITALS */
+  font-size: 34px;
+  letter-spacing: 3px;
+  margin: 0 0 25px 20px;
+}
+
+/* The quote, with a dotted line on its left like the design */
+#author blockquote {
+  margin: 0 0 10px 0;
+  padding-left: 25px;
+  border-left: 4px dotted var(--wine);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--black);
+  max-width: 600px;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  font-size: 56px;
+  margin: 0 0 0 55%;             /* pushed to the right, under the quote */
+}
+
+
 /* ---------- 7. Footer ---------- */
 footer {
   background-color: var(--beige);
@@ -315,6 +397,17 @@ footer {
   }
   #mission h2 { font-size: 52px; }
   #mission p { font-size: 18px; }
+
+  /* About the author: text on top, photo underneath */
+  #author { display: block; padding: 20px 20px 0 20px; }
+  .author-text, .author-photo { width: 100%; }
+  .author-text { padding-bottom: 20px; }
+  .author-first { font-size: 48px; }
+  .author-last { font-size: 36px; }
+  .ornament { width: 90%; }
+  .author-title { font-size: 24px; margin-left: 0; }
+  #author blockquote { font-size: 18px; }
+  .signature { font-size: 44px; margin-left: 40%; }
 
   /* Stories: photo on top, text underneath */
   #stories { padding: 15px 20px 30px 20px; }
