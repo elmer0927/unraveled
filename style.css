@@ -75,6 +75,7 @@ header {
 nav {
   display: flex;                 /* put the links side by side */
   justify-content: space-around; /* spread them evenly across the bar */
+  flex-wrap: wrap;               /* on a narrow screen the links go to a 2nd line */
   padding: 15px 20px;
 }
 
@@ -205,6 +206,88 @@ nav a:hover {
 }
 
 
+/* ---------- 6b. PAGE 4: Stories (stories.html) ---------- */
+#stories {
+  background-color: var(--beige);
+  color: var(--black);
+  padding: 20px 40px 40px 40px;
+}
+
+#stories h2 {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* One story = a photo next to its text */
+.story {
+  display: flex;                 /* photo and text side by side */
+  gap: 40px;
+  align-items: flex-start;       /* both start at the top */
+  margin-bottom: 60px;
+}
+
+.story-photo {
+  width: 40%;
+  border-top: 35px solid var(--dark-red);   /* the dark red strip above the photo */
+}
+
+.story-text {
+  width: 60%;
+}
+
+/* The second story is flipped: text on the left, photo on the right */
+.story.flip {
+  flex-direction: row-reverse;
+}
+
+.story.flip .story-photo {
+  border-top: none;
+  align-self: flex-end;          /* photo sits at the bottom, like the design */
+}
+
+/* The person's name: first names in script, surname in small capitals */
+.story h3 {
+  margin: 0 0 20px 0;
+  font-weight: normal;
+}
+
+.story .first-name {
+  display: block;                /* on its own line */
+  font-family: 'Great Vibes', cursive;
+  font-size: 64px;
+  line-height: 1;
+}
+
+.story .last-name {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-variant: small-caps;      /* SMALL CAPITALS, like the design */
+  font-size: 40px;
+  margin-left: 80px;             /* shifted right, like the design */
+}
+
+/* In the flipped story the name sits in a dark red box, like the design */
+.story.flip h3 {
+  background-color: var(--dark-red);
+  color: var(--black);
+  padding: 30px 40px 20px 40px;
+}
+
+.story.flip .first-name {
+  color: var(--white);
+}
+
+/* The story itself, in Georgia */
+.story p {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 16px 0;
+  text-align: justify;
+}
+
+
 /* ---------- 7. Footer ---------- */
 footer {
   background-color: var(--beige);
@@ -233,6 +316,16 @@ footer {
   }
   #mission h2 { font-size: 52px; }
   #mission p { font-size: 18px; }
+
+  /* Stories: photo on top, text underneath */
+  #stories { padding: 15px 20px 30px 20px; }
+  .story, .story.flip { display: block; }
+  .story-photo, .story-text { width: 100%; }
+  .story-photo { margin-bottom: 20px; }
+  .story .first-name { font-size: 48px; }
+  .story .last-name { font-size: 30px; margin-left: 40px; }
+  .story.flip h3 { padding: 20px; }
+  .story p { font-size: 16px; text-align: left; }
 
   /* Goals: forget the row, just stack the photos one under the other.
      ("#goals .photo" is written that way so it beats the ".photo.one" rules above.) */
