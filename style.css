@@ -279,9 +279,10 @@ nav a:hover {
   color: var(--white);
 }
 
-/* The story itself, in Georgia */
+/* The story itself: same italic serif as the Mission & Vision page */
 .story p {
-  font-family: Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
   font-size: 18px;
   line-height: 1.7;
   margin: 0 0 16px 0;
@@ -355,7 +356,8 @@ nav a:hover {
   margin: 0 0 10px 0;
   padding-left: 25px;
   border-left: 4px dotted var(--wine);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
   font-size: 22px;
   line-height: 1.5;
   color: var(--black);
@@ -429,7 +431,8 @@ nav a:hover {
 }
 
 .slide p {
-  font-family: Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
   font-size: 20px;
   line-height: 1.6;
   max-width: 650px;
@@ -496,7 +499,8 @@ nav a:hover {
 }
 
 .socials a {
-  font-family: Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
   font-size: 26px;
   color: var(--wine);
   text-decoration: none;
