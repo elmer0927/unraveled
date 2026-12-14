@@ -52,6 +52,60 @@
 
   </section>
 
+  <!-- ========== HER TALENTS: a carousel (one card at a time, arrows to move) ========== -->
+  <section id="talents">
+    <h2>Her Talents</h2>
+
+    <div class="carousel">
+      <!-- Left arrow -->
+      <button class="arrow" id="prev" aria-label="Previous">&#10094;</button>
+
+      <!-- The strip of cards. Only one is visible at a time; the others
+           wait to the right. Swipe on a phone, or use the arrows. -->
+      <div class="slides" id="slides">
+
+        <div class="slide">
+          <img src="assets/talent-artist.jpg" alt="Kaytlyn holding an acoustic guitar">
+          <h3>Artist</h3>
+          <p>She sings her heart out with every melody. She believes that her
+             voice can be the comfort of those in distress.</p>
+        </div>
+
+        <div class="slide">
+          <img src="assets/talent-dancer.jpg" alt="Kaytlyn in a dance pose doing the splits">
+          <h3>Dancer</h3>
+          <p>She dances with her whole soul. Growing up this is her first love,
+             dancing with her small little feet.</p>
+        </div>
+
+        <div class="slide">
+          <img src="assets/talent-actress.jpg" alt="Kaytlyn on stage holding a microphone">
+          <h3>Theater Actress</h3>
+          <p>She acts with all dignity and pride. Aiming to be the voice of
+             those not heard.</p>
+        </div>
+
+      </div>
+
+      <!-- Right arrow -->
+      <button class="arrow" id="next" aria-label="Next">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- The little bit of JavaScript that makes the arrows work.
+       Each click scrolls the strip by the width of one card. -->
+  <script>
+    var slides = document.getElementById("slides");
+
+    document.getElementById("next").onclick = function () {
+      slides.scrollBy({ left: slides.clientWidth, behavior: "smooth" });
+    };
+
+    document.getElementById("prev").onclick = function () {
+      slides.scrollBy({ left: -slides.clientWidth, behavior: "smooth" });
+    };
+  </script>
+
   <!-- ========== FOOTER (same on every page) ========== -->
   <footer>
     <p>Unraveled &copy; 2026</p>

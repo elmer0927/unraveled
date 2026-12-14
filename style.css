@@ -369,6 +369,91 @@ nav a:hover {
 }
 
 
+/* ---------- 6d. Talents carousel (bottom of about.html) ---------- */
+#talents {
+  flex: 0 0 auto;                /* this section is only as tall as its content,
+                                    so the author section above keeps the full screen */
+  background-color: var(--cream);
+  color: var(--wine);
+  padding: 40px 20px 60px 20px;
+  border-top: 2px solid var(--wine);
+}
+
+#talents h2 {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* arrow | cards | arrow, in one row */
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* The strip: cards sit side by side, and only one fits in the window.
+   overflow-x + scroll-snap is what makes it slide from card to card. */
+.slides {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;              /* can scroll sideways */
+  scroll-snap-type: x mandatory; /* always stops exactly on a card */
+  scrollbar-width: none;         /* hide the scrollbar (Firefox) */
+}
+.slides::-webkit-scrollbar { display: none; }   /* hide the scrollbar (Chrome, Safari) */
+
+.slide {
+  flex: 0 0 100%;                /* each card is as wide as the window */
+  scroll-snap-align: start;
+  text-align: center;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.slide img {
+  max-height: 55vh;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 6px solid var(--white);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.slide h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 36px;
+  margin: 20px 0 10px 0;
+}
+
+.slide p {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--black);
+}
+
+/* The round arrow buttons */
+.arrow {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;            /* makes the square button a circle */
+  border: none;
+  background-color: var(--dark-red);
+  color: var(--white);
+  font-size: 24px;
+  cursor: pointer;               /* hand pointer on hover */
+}
+
+.arrow:hover {
+  background-color: var(--wine);
+}
+
+
 /* ---------- 7. Footer ---------- */
 footer {
   background-color: var(--beige);
@@ -408,6 +493,14 @@ footer {
   .author-title { font-size: 24px; margin-left: 0; }
   #author blockquote { font-size: 18px; }
   .signature { font-size: 44px; margin-left: 40%; }
+
+  /* Talents carousel: smaller arrows and text */
+  #talents h2 { font-size: 36px; }
+  .carousel { gap: 6px; }
+  .arrow { width: 40px; height: 40px; font-size: 18px; }
+  .slide img { max-height: 45vh; }
+  .slide h3 { font-size: 28px; }
+  .slide p { font-size: 17px; }
 
   /* Stories: photo on top, text underneath */
   #stories { padding: 15px 20px 30px 20px; }
