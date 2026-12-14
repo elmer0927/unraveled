@@ -530,6 +530,67 @@ nav a:hover {
 }
 
 
+/* ---------- 6f. PAGE 4: Photos (photos.html) ---------- */
+#photos {
+  background-image: url("assets/photos-pride.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;            /* the words are placed inside this box */
+  min-height: 80vh;
+  overflow: hidden;
+}
+
+/* Every word floats at its own spot (left/top as % of the photo) */
+.word {
+  position: absolute;
+  margin: 0;
+  text-shadow: 2px 3px 10px rgba(0, 0, 0, 0.55);   /* keeps text readable on the photo */
+}
+
+/* "Unraveled" - big flowing script, top left, in warm gold */
+.word-title {
+  left: 5%;
+  top: 6%;
+  font-family: 'Great Vibes', cursive;
+  font-size: 150px;
+  line-height: 1;
+  color: #ffd86b;
+}
+
+/* "Dignity | Freedom | Acceptance" - spaced capitals under the title, white */
+.word-values {
+  left: 7%;
+  top: 34%;
+  font-family: 'Cinzel', 'Playfair Display', serif;
+  font-size: 30px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* "Equality" - loud marker writing, tilted, bottom right, in sky blue */
+.word-equality {
+  right: 6%;
+  bottom: 26%;
+  font-family: 'Marker Felt', 'Caveat Brush', cursive;
+  font-size: 120px;
+  line-height: 1;
+  color: #8fe3ff;
+  transform: rotate(-8deg);      /* a slight tilt */
+}
+
+/* "Hurts no one" - quiet italic serif, bottom right, in soft pink */
+.word-hurts {
+  right: 8%;
+  bottom: 12%;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 44px;
+  letter-spacing: 2px;
+  color: #ffc2d6;
+}
+
+
 /* ---------- 7. Footer ---------- */
 footer {
   background-color: var(--beige);
@@ -569,6 +630,13 @@ footer {
   .author-title { font-size: 24px; margin-left: 0; }
   #author blockquote { font-size: 18px; }
   .signature { font-size: 44px; margin-left: 40%; }
+
+  /* Photos: smaller words, still floating on the picture */
+  #photos { min-height: 75vh; }
+  .word-title { font-size: 80px; top: 5%; }
+  .word-values { font-size: 14px; letter-spacing: 3px; top: 24%; left: 6%; }
+  .word-equality { font-size: 64px; bottom: 22%; right: 5%; }
+  .word-hurts { font-size: 26px; bottom: 10%; right: 6%; }
 
   /* Get in touch: photo on top, accounts underneath */
   .contact-row { display: block; padding: 30px 20px; }
