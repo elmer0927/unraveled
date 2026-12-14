@@ -242,8 +242,7 @@ nav a:hover {
 }
 
 .story.flip .story-photo {
-  border-top: none;
-  align-self: flex-end;          /* photo sits at the bottom, like the design */
+  border-top: none;              /* no red strip here: the name box is red instead */
 }
 
 /* The person's name: first names in script, surname in small capitals */
